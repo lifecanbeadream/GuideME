@@ -5,7 +5,7 @@ package guideme.color;
  */
 public enum SymbolicColor implements ColorValue {
     LINK(Colors.rgb(0, 213, 255), Colors.rgb(0, 213, 255)),
-    BODY_TEXT(Colors.rgb(210, 210, 210), Colors.rgb(210, 210, 210)),
+    BODY_TEXT(Colors.rgb(255, 255, 255), Colors.rgb(255, 255, 255)),
     ERROR_TEXT(Colors.rgb(255, 0, 0), Colors.rgb(255, 0, 0)),
     /**
      * Color used for the type of crafting shown in recipe blocks.

@@ -1,3 +1,4 @@
 This fork does very small things:
 - Changes the font to Minecraft's default font for readability
-- Adds a hotkey to open the guide to whatever guide is defined in the config
+- Adds a hotkey to open the guide to whatever guide is defined in the config (this only really makes sense for modpack authors)
+- Changes the text color to white for easier reading

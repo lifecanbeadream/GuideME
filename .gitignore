@@ -9,3 +9,5 @@ out
 /bin
 /.eclipse
 /markdown
+runme.sh
+runmetobuild.sh

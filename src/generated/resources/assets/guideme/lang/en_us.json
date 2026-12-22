@@ -34,5 +34,6 @@
   "guideme.guidebook.ZoomOut": "Zoom Out",
   "item.guideme.guide": "Guide",
   "key.guideme.category": "GuideME",
-  "key.guideme.guide": "Open Guide for Items"
+  "key.guideme.guide": "Open Guide for Specific Item",
+  "key.guideme.wholeguide": "Open Guide"
 }
