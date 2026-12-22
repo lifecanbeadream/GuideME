@@ -19,35 +19,35 @@ public final class GuideCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         var rootCommand = Commands.literal("guideme");
         rootCommand
-                .requires(p -> p.hasPermission(2))
-                .then(Commands.literal("open")
-                        .then(
-                                Commands.argument("targets", EntityArgument.players())
-                                        .then(Commands.argument("guide", GuideIdArgument.argument())
-                                                .executes(context -> {
-                                                    var guideId = GuideIdArgument.getGuide(context, "guide");
+            .requires(p -> p.hasPermission(2))
+            .then(Commands.literal("open")
+                    .then(
+                        Commands.argument("targets", EntityArgument.players())
+                            .then(Commands.argument("guide", GuideIdArgument.argument())
+                                    .executes(context -> {
+                                        var guideId = GuideIdArgument.getGuide(context, "guide");
 
-                                                    for (var target : EntityArgument.getPlayers(context, "targets")) {
-                                                        GuidesCommon.openGuide(target, guideId);
-                                                    }
-                                                    return 0;
-                                                })
-                                                .then(
-                                                        Commands.argument("page", PageAnchorArgument.argument())
-                                                                .executes(context -> {
-                                                                    var guideId = GuideIdArgument.getGuide(context,
-                                                                            "guide");
-                                                                    var anchor = PageAnchorArgument
-                                                                            .getPageAnchor(context, "page");
+                                        for (var target : EntityArgument.getPlayers(context, "targets")) {
+                                            GuidesCommon.openGuide(target, guideId);
+                                        }
+                                        return 0;
+                                    })
+                                    .then(
+                                    Commands.argument("page", PageAnchorArgument.argument())
+                                            .executes(context -> {
+                                                var guideId = GuideIdArgument.getGuide(context,
+                                                        "guide");
+                                                var anchor = PageAnchorArgument
+                                                        .getPageAnchor(context, "page");
 
-                                                                    for (var target : EntityArgument.getPlayers(context,
-                                                                            "targets")) {
-                                                                        GuidesCommon.openGuide(target, guideId, anchor);
-                                                                    }
-                                                                    return 0;
-                                                                }))
+                                                for (var target : EntityArgument.getPlayers(context,
+                                                        "targets")) {
+                                                    GuidesCommon.openGuide(target, guideId, anchor);
+                                                }
+                                                return 0;
+                                            }))
 
-                                        )));
+                            )));
 
         rootCommand
                 .requires(p -> p.hasPermission(2))

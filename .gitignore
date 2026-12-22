@@ -6,3 +6,6 @@ out
 /src/generated/resources/.cache
 /run
 *-autosave.kra
+/bin
+/.eclipse
+/markdown

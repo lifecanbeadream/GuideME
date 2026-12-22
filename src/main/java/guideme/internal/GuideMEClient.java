@@ -8,6 +8,7 @@ import guideme.internal.command.StructureCommands;
 import guideme.internal.data.GuideMELanguageProvider;
 import guideme.internal.data.GuideMEModelProvider;
 import guideme.internal.hotkey.OpenGuideHotkey;
+import guideme.internal.hotkey.OpenProvidedGuideHotkey;
 import guideme.internal.item.GuideItem;
 import guideme.internal.item.GuideItemDispatchModelLoader;
 import guideme.internal.screen.GlobalInMemoryHistory;
@@ -76,6 +77,7 @@ public class GuideMEClient {
         modBus.addListener(this::resetSprites);
 
         OpenGuideHotkey.init();
+        OpenProvidedGuideHotkey.init();
 
         modBus.addListener((ModelEvent.RegisterAdditional e) -> {
             e.register(new ModelResourceLocation(GuideItem.BASE_MODEL_ID, ModelResourceLocation.STANDALONE_VARIANT));
@@ -116,6 +118,7 @@ public class GuideMEClient {
 
     private void registerHotkeys(RegisterKeyMappingsEvent e) {
         e.register(OpenGuideHotkey.getHotkey());
+        e.register(OpenProvidedGuideHotkey.getHotkey());
     }
 
     public static GuideMEClient instance() {
@@ -159,6 +162,10 @@ public class GuideMEClient {
 
     public boolean isFullWidthLayout() {
         return clientConfig.fullWidthLayout.getAsBoolean();
+    }
+
+    public ResourceLocation getDefaultGuideLocation() {
+        return ResourceLocation.parse(clientConfig.guideToOpenOnKeybind.get());
     }
 
     public void setFullWidthLayout(boolean fullWidth) {
@@ -211,6 +218,7 @@ public class GuideMEClient {
         final ModConfigSpec.BooleanValue fullWidthLayout;
         final ModConfigSpec.BooleanValue ignoreTranslatedGuides;
         final ModConfigSpec.BooleanValue hideMissingRecipeErrors;
+        final ModConfigSpec.ConfigValue<String> guideToOpenOnKeybind;
 
         public ClientConfig() {
             var builder = new ModConfigSpec.Builder();
@@ -240,6 +248,12 @@ public class GuideMEClient {
             showDebugGuiOverlays = builder
                     .comment("Show debugging overlays in GUI on mouse-over.")
                     .define("showDebugGuiOverlays", false);
+            builder.pop();
+
+            builder.push("keybind");
+            guideToOpenOnKeybind = builder
+                    .comment("The resource location of the guide to open on keybind press.")
+                    .define("guideToOpenOnKeybind", "guideme:guide");
             builder.pop();
 
             spec = builder.build();
